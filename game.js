@@ -121,6 +121,51 @@ const sfx = {
 };
 function buzz(ms) { try { if (!S.muted && navigator.vibrate) navigator.vibrate(ms); } catch (e) { /* egal */ } }
 
+// ---------- Musik: Schlaflied, das mit Flippis Laune kippt ----------
+const TUNE = [64, 67, 72, 0, 71, 69, 67, 0, 64, 62, 60, 0, 64, 67, 69, 67, 65, 69, 72, 0, 71, 67, 64, 0, 62, 65, 64, 62, 60, 0, 0, 0];
+const BASS = [52, 57, 53, 55, 53, 52, 50, 48];
+const MINOR = { 64: 63, 69: 68, 71: 70, 52: 51, 57: 56 };
+let musicNext = 0, musicStep = 0;
+function note(midi, at, dur, vol, type, cents) {
+  const o = ac.createOscillator(), g = ac.createGain();
+  o.type = type;
+  o.frequency.setValueAtTime(440 * Math.pow(2, (midi - 69) / 12), at);
+  o.detune.setValueAtTime(cents || 0, at);
+  g.gain.setValueAtTime(0.0001, at);
+  g.gain.exponentialRampToValueAtTime(vol, at + 0.04);
+  g.gain.exponentialRampToValueAtTime(0.0001, at + dur);
+  o.connect(g); g.connect(ac.destination);
+  o.start(at); o.stop(at + dur + 0.02);
+}
+// mood: 0 friedlich, 1 unruhig (Moll, schneller), 2 genervt (hektisch, schief), 4 Lupi-Kuscheln (hell, glitzernd)
+function music(mood) {
+  if (!ac || S.muted || S.mode !== 'play') { musicNext = 0; return; }
+  try {
+    const t = ac.currentTime;
+    if (musicNext < t) musicNext = t + 0.06;
+    while (musicNext < t + 0.25) {
+      const cuddle = mood === 4, sour = mood === 1 || mood === 2;
+      const step = cuddle ? 0.3 : mood === 0 ? 0.44 : mood === 1 ? 0.35 : 0.25;
+      const i = musicStep % TUNE.length;
+      let m = TUNE[i];
+      if (m) {
+        if (sour && MINOR[m]) m = MINOR[m];
+        const wob = mood === 1 ? rand(-10, 10) : mood === 2 ? rand(-28, 28) : 0;
+        note(m + (cuddle ? 12 : 0), musicNext, step * (mood === 2 ? 1.2 : 2.6), 0.045, mood === 2 ? 'triangle' : 'sine', wob);
+        if (cuddle) note(m + 24, musicNext + step / 2, step, 0.018, 'sine', 0);
+        if (mood === 2 && i % 4 === 2) note(m + 1, musicNext + step / 2, step * 0.8, 0.03, 'triangle', 0);
+      }
+      if (i % 4 === 0) {
+        let b = BASS[(i / 4) % BASS.length];
+        if (sour && MINOR[b]) b = MINOR[b];
+        note(b, musicNext, step * 4.2, 0.05, 'triangle', 0);
+        if (mood === 2) note(b, musicNext + step * 2, step * 1.5, 0.04, 'triangle', 0);
+      }
+      musicNext += step; musicStep++;
+    }
+  } catch (e) { /* ohne Musik geht es auch */ }
+}
+
 // ---------- Effekte ----------
 function addFloat(x, y, text, color) {
   S.floats.push({ x: clamp(x, 70, W - 70), y, text, color: color || '#fff', t: 0 });
@@ -359,6 +404,7 @@ function start() {
   document.getElementById('menu').hidden = true;
   document.getElementById('over').hidden = true;
   reset();
+  musicStep = 0;
   beep(440, 0.01, 'sine', 0.001); // Audio entsperren
 }
 document.getElementById('startBtn').addEventListener('click', start);
@@ -1032,6 +1078,7 @@ function frame(ts) {
   const dt = Math.min(0.05, last ? now - last : 0);
   last = now;
   update(dt);
+  music(S.lupi.state === 'cuddle' ? 4 : S.chill > 60 ? 0 : S.chill > 30 ? 1 : 2);
   draw(now);
   requestAnimationFrame(frame);
 }
