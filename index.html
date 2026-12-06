@@ -26,6 +26,21 @@
   .stats b { color: #ffd166; }
   button { margin-top: 18px; padding: 15px 30px; font: inherit; font-size: 19px; font-weight: 700; color: #2b2140; background: #ffd166; border: 0; border-radius: 999px; box-shadow: 0 5px 0 #b5651d; cursor: pointer; }
   button:active { transform: translateY(3px); box-shadow: 0 2px 0 #b5651d; }
+  .panel:not([hidden]) { animation: fadeIn .35s ease-out; }
+  .panel:not([hidden]) > * { animation: popIn .5s cubic-bezier(.2, 1.6, .4, 1) backwards; }
+  .panel > *:nth-child(2) { animation-delay: .08s; }
+  .panel > *:nth-child(3) { animation-delay: .16s; }
+  .panel > *:nth-child(4) { animation-delay: .24s; }
+  .panel > *:nth-child(5) { animation-delay: .32s; }
+  .panel:not([hidden]) h1 { animation: popIn .5s cubic-bezier(.2, 1.6, .4, 1) backwards, bob 2.4s ease-in-out .5s infinite; }
+  .panel:not([hidden]) button { animation: popIn .5s cubic-bezier(.2, 1.6, .4, 1) .3s backwards, pulse 1.6s ease-in-out .8s infinite; }
+  #over h2 { display: inline-block; }
+  #over:not([hidden]) h2 { animation: popIn .5s cubic-bezier(.2, 1.6, .4, 1) backwards, wobble .5s ease-in-out .5s 2; }
+  @keyframes fadeIn { from { opacity: 0; } }
+  @keyframes popIn { from { opacity: 0; transform: scale(.6) translateY(14px); } }
+  @keyframes bob { 50% { transform: translateY(-8px) rotate(-2deg); } }
+  @keyframes pulse { 50% { transform: scale(1.06); } }
+  @keyframes wobble { 25% { transform: rotate(-4deg); } 75% { transform: rotate(4deg); } }
 </style>
 </head>
 <body>
@@ -36,7 +51,7 @@
     <h1>Chilly Milly</h1>
     <p class="small">mit Flippi und Lupi, dem Zwergspitz</p>
     <p style="margin-top:18px">Flippi will nur eins: auf der Couch liegen und schlafen.</p>
-    <p>Tippe alles weg, was sie stört. Kraule Lupi, wenn er bellt. Und stups bloß Flippi nicht an.</p>
+    <p>Tippe alles weg, was sie stört. Kraule Lupi, wenn er bellt. Wimmle Marvin ab. Und stups bloß Flippi nicht an.</p>
     <button id="startBtn">Chillen starten</button>
     <p class="small" id="bestLine"></p>
   </div>

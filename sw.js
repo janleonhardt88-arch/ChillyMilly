@@ -1,5 +1,5 @@
 // Netz zuerst, Cache als Offline-Reserve.
-const CACHE = 'chillymilly-v1';
+const CACHE = 'chillymilly-v2';
 const FILES = ['./', 'index.html', 'game.js', 'icon.svg', 'manifest.webmanifest'];
 
 self.addEventListener('install', e => {
