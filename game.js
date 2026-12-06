@@ -639,16 +639,17 @@ function drawFlippi(mood, now) {
   // Dunkle, lange Haare – fallen übers Kissen
   const hx = 106, hy = 366 - rise;
   const hb = mood === 3 ? Math.sin(S.overT * 26) * Math.max(0, 1 - S.overT * 2) * 3 : 0;
+  // Glatte dunkle Haare, zum Dutt gebunden
+  const bx = hx - 9 + hb * 1.6, by = hy - 25;
   ctx.fillStyle = hair;
-  ell(hx - 20, hy + 16 + rise, 28, 13); ctx.fill();
-  for (let i = 0; i < 5; i++) { circ(hx - 44 + i * 9, hy + 24 + rise + Math.sin(i * 1.9) * 3, 7); ctx.fill(); }
-  circ(hx + 1 + hb, hy, 24); ctx.fill();
-  for (let i = 0; i < 9; i++) {
-    const a = Math.PI * (0.75 + i / 8 * 1.5);
-    circ(hx + 1 + hb + Math.cos(a) * 21, hy + Math.sin(a) * 20, 7.5); ctx.fill();
-  }
-  ctx.strokeStyle = hairLight; ctx.lineWidth = 2; ctx.lineCap = 'round';
-  ctx.beginPath(); ctx.arc(hx - 2, hy + 2, 20, Math.PI * 1.05, Math.PI * 1.45); ctx.stroke();
+  circ(bx, by, 11.5); ctx.fill();
+  circ(hx + 1 + hb, hy + 1, 23.5); ctx.fill();
+  ctx.fillStyle = '#ffd166'; ell(bx + 2, by + 10, 7, 2.6); ctx.fill();
+  ctx.strokeStyle = hairLight; ctx.lineWidth = 1.8; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.arc(bx, by, 7.5, Math.PI * 1.05, Math.PI * 1.6); ctx.stroke();
+  ctx.beginPath(); ctx.arc(bx, by, 4, Math.PI * 0.1, Math.PI * 0.7); ctx.stroke();
+  ctx.beginPath(); ctx.arc(hx + 1, hy + 1, 19.5, Math.PI * 1.08, Math.PI * 1.42); ctx.stroke();
+  ctx.beginPath(); ctx.arc(hx + 1, hy + 1, 15, Math.PI * 1.12, Math.PI * 1.36); ctx.stroke();
 
   // Gesicht
   ctx.fillStyle = skin; circ(hx + 3, hy + 5, 19); ctx.fill();
