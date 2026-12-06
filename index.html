@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#2b2140">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<title>Chilly Milly</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; height: 100%; background: #2b2140; overflow: hidden; overscroll-behavior: none; }
+  body { display: flex; align-items: center; justify-content: center; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; user-select: none; -webkit-user-select: none; }
+  #wrap { position: relative; }
+  canvas { display: block; touch-action: none; border-radius: 0; }
+  .panel { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px; text-align: center; color: #fff; background: rgba(43, 33, 64, .82); }
+  .panel[hidden] { display: none; }
+  h1 { margin: 0 0 6px; font-size: 44px; line-height: 1; letter-spacing: -1px; color: #ffd166; text-shadow: 0 3px 0 #b5651d; }
+  h2 { margin: 0 0 10px; font-size: 28px; color: #ffd166; }
+  p { margin: 6px 0; font-size: 16px; line-height: 1.4; max-width: 300px; }
+  .small { font-size: 13px; opacity: .8; }
+  .quote { font-style: italic; font-size: 18px; color: #ffb4c6; }
+  .stats { margin: 14px 0 4px; font-size: 17px; line-height: 1.6; }
+  .stats b { color: #ffd166; }
+  button { margin-top: 18px; padding: 15px 30px; font: inherit; font-size: 19px; font-weight: 700; color: #2b2140; background: #ffd166; border: 0; border-radius: 999px; box-shadow: 0 5px 0 #b5651d; cursor: pointer; }
+  button:active { transform: translateY(3px); box-shadow: 0 2px 0 #b5651d; }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="game"></canvas>
+
+  <div class="panel" id="menu">
+    <h1>Chilly Milly</h1>
+    <p class="small">mit Flippi und Lupi, dem Zwergspitz</p>
+    <p style="margin-top:18px">Flippi will nur eins: auf der Couch liegen und schlafen.</p>
+    <p>Tippe alles weg, was sie stört. Kraule Lupi, wenn er bellt. Und stups bloß Flippi nicht an.</p>
+    <button id="startBtn">Chillen starten</button>
+    <p class="small" id="bestLine"></p>
+  </div>
+
+  <div class="panel" id="over" hidden>
+    <h2>Flippi ist wach.</h2>
+    <p class="quote" id="quote"></p>
+    <div class="stats" id="stats"></div>
+    <button id="againBtn">Nochmal hinlegen</button>
+  </div>
+</div>
+<script src="game.js"></script>
+<script>
+  if ('serviceWorker' in navigator && location.protocol === 'https:') {
+    navigator.serviceWorker.register('sw.js').catch(() => {});
+  }
+</script>
+</body>
+</html>

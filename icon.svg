@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="110" fill="#7b55a6"/>
+  <g fill="#c97d2c">
+    <path d="M150 190 L175 70 L245 165 Z"/>
+    <path d="M362 190 L337 70 L267 165 Z"/>
+  </g>
+  <g fill="#e59a45">
+    <circle cx="256" cy="270" r="150"/>
+    <circle cx="120" cy="250" r="55"/><circle cx="392" cy="250" r="55"/>
+    <circle cx="135" cy="340" r="55"/><circle cx="377" cy="340" r="55"/>
+    <circle cx="200" cy="405" r="55"/><circle cx="312" cy="405" r="55"/>
+    <circle cx="190" cy="150" r="50"/><circle cx="322" cy="150" r="50"/>
+  </g>
+  <ellipse cx="256" cy="325" rx="78" ry="62" fill="#f8d9a6"/>
+  <ellipse cx="256" cy="295" rx="26" ry="19" fill="#1b0f0a"/>
+  <path d="M176 232 a26 26 0 0 0 52 0" fill="none" stroke="#1b0f0a" stroke-width="12" stroke-linecap="round"/>
+  <path d="M284 232 a26 26 0 0 0 52 0" fill="none" stroke="#1b0f0a" stroke-width="12" stroke-linecap="round"/>
+  <ellipse cx="256" cy="350" rx="16" ry="20" fill="#ff8fa3"/>
+  <text x="400" y="120" font-family="sans-serif" font-weight="900" font-size="90" fill="#ffd166">z</text>
+  <text x="445" y="70" font-family="sans-serif" font-weight="900" font-size="56" fill="#ffd166">z</text>
+</svg>

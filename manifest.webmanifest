@@ -1,0 +1,15 @@
+{
+  "name": "Chilly Milly",
+  "short_name": "Chilly Milly",
+  "description": "Flippi will chillen. Die Welt hat andere Pläne.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#2b2140",
+  "theme_color": "#2b2140",
+  "lang": "de",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
