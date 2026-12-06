@@ -63,10 +63,16 @@
     <button id="againBtn">Nochmal hinlegen</button>
   </div>
 </div>
-<script src="game.js"></script>
+<script src="game.js?v=5"></script>
 <script>
   if ('serviceWorker' in navigator && location.protocol === 'https:') {
-    navigator.serviceWorker.register('sw.js').catch(() => {});
+    // Neue Version da? Einmal automatisch neu laden.
+    const hadWorker = !!navigator.serviceWorker.controller;
+    let reloaded = false;
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (hadWorker && !reloaded) { reloaded = true; location.reload(); }
+    });
+    navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(r => r.update()).catch(() => {});
   }
 </script>
 </body>
